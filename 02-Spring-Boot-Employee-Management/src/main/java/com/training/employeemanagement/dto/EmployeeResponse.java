@@ -1,13 +1,15 @@
 package com.training.employeemanagement.dto;
-import java.time.LocalDate;
-import java.util.List;
+
 
 public record EmployeeResponse(
-    Integer employeeId, String firstName, String lastName,
-    String email, String mobileNumber, LocalDate dateOfBirth, String gender,
-    String department, String designation, Double salary, LocalDate joiningDate,
-    String employmentType, Integer experience, List<String> skills,
-    String pinCode, String address) 
+    String id,
+    String firstName,
+    String lastName,
+    String email,
+    String mobileNumber,
+    String department,
+    String designation,
+    Double salary
+)
 {
-
 }
