@@ -1,16 +1,17 @@
 package com.training.employeemanagement.repository;
-
-import java.util.Optional;
+import java.util.List;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import com.training.employeeregisteration.model.Employee;
+import com.training.employeemanagement.model.Employee;
 
 public interface EmployeeRepository extends MongoRepository<Employee, String> {
-
-    Optional<Employee> findByEmailIgnoreCase(String email);
-
     boolean existsByEmailIgnoreCase(String email);
+    boolean existsByEmailIgnoreCaseAndEmployeeIdNot(String email, String employeeId);
 
-    boolean existsByEmailIgnoreCaseAndIdNot(String email, String id);
+    boolean existsByMobileNumber(String mobileNumber);
+    boolean existsByMobileNumberAndEmployeeIdNot(String mobileNumber, String employeeId);
+
+    List<Employee> findByDepartment(String department);
+    List<Employee> findByEmploymentType(String employmentType);
 }
