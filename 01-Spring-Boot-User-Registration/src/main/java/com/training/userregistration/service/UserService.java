@@ -57,7 +57,7 @@ public class UserService {
         User user = findUser(id);
         String email = normalizeEmail(request.getEmail());
 
-        if (userRepository.existsByEmailIgnoreCaseAndIdNot(email, id)) 
+        if (userRepository.existsByEmailIgnoreCaseAndIdNot(email, id))
             {
                 throw new DuplicateEmailException("That email is already used by another user");
             }
