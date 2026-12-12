@@ -22,6 +22,9 @@ import com.example.approval.exception.ResourceNotFoundException;
 import com.example.approval.mapper.DtoMapper;
 import com.example.approval.model.ApprovalRequest;
 import com.example.approval.model.User;
+import com.example.approval.model.enums.ActorRole;
+import com.example.approval.model.enums.DecisionOutcome;
+import com.example.approval.model.enums.HistoryAction;
 import com.example.approval.model.enums.RequestStatus;
 import com.example.approval.model.enums.Role;
 import com.example.approval.repository.RequestRepository;
@@ -65,7 +68,7 @@ public class RequestService {
         r.setHistory(new ArrayList<>());
         r.setCreatedAt(now);
         r.setUpdatedAt(now);
-        addHistory(r, "CREATED", null, user, null);
+        addHistory(r, HistoryAction.CREATED, null, user, null);
         return DtoMapper.request(requests.save(r));
     }
 
@@ -105,7 +108,7 @@ public class RequestService {
         r.setStatus(RequestStatus.PENDING);
         r.setSubmittedAt(now);
         r.setSla(new ApprovalRequest.SlaInfo(now.plus(SLA), false, null));
-        addHistory(r, "SUBMITTED", old, user, null);
+        addHistory(r, HistoryAction.SUBMITTED, old, user, null);
         return DtoMapper.request(requests.save(r));
     }
 
@@ -118,7 +121,7 @@ public class RequestService {
         }
         ApprovalRequest r = find(id);
         r.setAssignedReviewer(new ApprovalRequest.UserSnapshot(reviewer.getId(), reviewer.getName()));
-        addHistory(r, "ASSIGNED", r.getStatus(), admin, "Assigned to " + reviewer.getName());
+        addHistory(r, HistoryAction.ASSIGNED, r.getStatus(), admin, "Assigned to " + reviewer.getName());
         return DtoMapper.request(requests.save(r));
     }
 
@@ -131,12 +134,12 @@ public class RequestService {
                 RequestStatus.PENDING, RequestStatus.ESCALATED);
         requireAssignedReviewerOrAdmin(r, user);
 
-        String outcome = approve ? "APPROVED" : "REJECTED";
+        DecisionOutcome outcome = approve ? DecisionOutcome.APPROVED : DecisionOutcome.REJECTED;
         String reason = dto == null ? null : dto.reason();
         RequestStatus old = r.getStatus();
         r.setStatus(approve ? RequestStatus.APPROVED : RequestStatus.REJECTED);
         r.setDecision(new ApprovalRequest.Decision(outcome, actor(user), reason, Instant.now()));
-        addHistory(r, outcome, old, user, reason);
+        addHistory(r, approve ? HistoryAction.APPROVED : HistoryAction.REJECTED, old, user, reason);
         return DtoMapper.request(requests.save(r));
     }
 
@@ -156,7 +159,7 @@ public class RequestService {
         r.setEscalatedAt(now);
         r.getSla().setBreached(true);
         r.getSla().setBreachedAt(now);
-        addHistory(r, "ESCALATED", old, user, "SLA breached");
+        addHistory(r, HistoryAction.ESCALATED, old, user, "SLA breached");
         return DtoMapper.request(requests.save(r));
     }
 
@@ -170,7 +173,7 @@ public class RequestService {
         RequestStatus old = r.getStatus();
         r.setStatus(RequestStatus.CLOSED);
         r.setClosedAt(Instant.now());
-        addHistory(r, "CLOSED", old, admin, null);
+        addHistory(r, HistoryAction.CLOSED, old, admin, null);
         return DtoMapper.request(requests.save(r));
     }
 
@@ -185,7 +188,7 @@ public class RequestService {
 
         r.setArchived(true);
         r.setArchivedAt(Instant.now());
-        addHistory(r, "ARCHIVED", r.getStatus(), admin, null);
+        addHistory(r, HistoryAction.ARCHIVED, r.getStatus(), admin, null);
         return DtoMapper.request(requests.save(r));
     }
 
@@ -200,7 +203,7 @@ public class RequestService {
 
         r.setDeleted(true);
         r.setDeletedAt(Instant.now());
-        addHistory(r, "DELETED", r.getStatus(), user, "Soft deleted");
+        addHistory(r, HistoryAction.DELETED, r.getStatus(), user, "Soft deleted");
         requests.save(r);
     }
 
@@ -326,10 +329,10 @@ public class RequestService {
     }
 
     private ApprovalRequest.DecisionActor actor(User user) {
-        return new ApprovalRequest.DecisionActor(user.getId(), user.getName(), user.getRole().name());
+        return new ApprovalRequest.DecisionActor(user.getId(), user.getName(), ActorRole.from(user.getRole()));
     }
 
-    private void addHistory(ApprovalRequest r, String action, RequestStatus from, User user, String remarks) {
+    private void addHistory(ApprovalRequest r, HistoryAction action, RequestStatus from, User user, String remarks) {
         if (r.getHistory() == null) {
             r.setHistory(new ArrayList<>());
         }

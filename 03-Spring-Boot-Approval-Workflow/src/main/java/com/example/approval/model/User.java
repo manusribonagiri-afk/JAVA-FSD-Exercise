@@ -25,6 +25,7 @@ public class User {
     @Indexed(unique = true)
     private String email;
 
+    // Not used in this project (no login). Kept so documents imported from users.json keep their value.
     private String passwordHash;
     private Role role;
     private Boolean active = true;

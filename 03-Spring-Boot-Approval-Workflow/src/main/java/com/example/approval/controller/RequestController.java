@@ -47,7 +47,7 @@ public class RequestController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<RequestResponseDto>> create(@Valid @RequestBody CreateRequestDto dto,
-    @RequestHeader(USER_HEADER) String actingUserId) {
+                                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Request created", requestService.create(dto, actingUserId)));
     }
@@ -69,49 +69,49 @@ public class RequestController {
 
     @GetMapping("/by-user/{userId}")
     public ApiResponse<PageResponseDto<RequestResponseDto>> byUser(@PathVariable String userId,
-                                                                  @RequestParam(defaultValue = "0") Integer page,
-                                                                  @RequestParam(defaultValue = "20") Integer size,
-                                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+                                                                @RequestParam(defaultValue = "0") Integer page,
+                                                                @RequestParam(defaultValue = "20") Integer size,
+                                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("User requests fetched", requestService.byUser(userId, actingUserId, page, size));
     }
 
     @GetMapping("/{id}")
     public ApiResponse<RequestResponseDto> get(@PathVariable String id,
-                                               @RequestHeader(USER_HEADER) String actingUserId) {
+                                            @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Request fetched", requestService.getDto(id, actingUserId));
     }
 
     @PutMapping("/{id}")
     public ApiResponse<RequestResponseDto> update(@PathVariable String id,
-                                                  @Valid @RequestBody UpdateRequestDto dto,
-                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+                                                @Valid @RequestBody UpdateRequestDto dto,
+                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Request updated", requestService.update(id, dto, actingUserId));
     }
 
     @PostMapping("/{id}/submit")
     public ApiResponse<RequestResponseDto> submit(@PathVariable String id,
-                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Request submitted", requestService.submit(id, actingUserId));
     }
 
     @PatchMapping("/{id}/assign/{reviewerId}")
     public ApiResponse<RequestResponseDto> assign(@PathVariable String id,
-                                                  @PathVariable String reviewerId,
-                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+                                                @PathVariable String reviewerId,
+                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Reviewer assigned", requestService.assign(id, reviewerId, actingUserId));
     }
 
     @PostMapping("/{id}/approve")
     public ApiResponse<RequestResponseDto> approve(@PathVariable String id,
-                                                   @Valid @RequestBody(required = false) RequestDecisionDto dto,
-                                                   @RequestHeader(USER_HEADER) String actingUserId) {
+                                                @Valid @RequestBody(required = false) RequestDecisionDto dto,
+                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Request approved", requestService.decide(id, dto, actingUserId, true));
     }
 
     @PostMapping("/{id}/reject")
     public ApiResponse<RequestResponseDto> reject(@PathVariable String id,
-                                                  @Valid @RequestBody(required = false) RequestDecisionDto dto,
-                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+                                                @Valid @RequestBody(required = false) RequestDecisionDto dto,
+                                                @RequestHeader(USER_HEADER) String actingUserId) {
         return ApiResponse.success("Request rejected", requestService.decide(id, dto, actingUserId, false));
     }
 

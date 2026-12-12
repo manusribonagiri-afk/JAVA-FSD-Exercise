@@ -53,13 +53,13 @@ public class UserController {
 
     @PutMapping("/{id}")
     public ApiResponse<UserResponseDto> update(@PathVariable String id,
-                                            @Valid @RequestBody UpdateUserRequestDto dto) {
+    @Valid @RequestBody UpdateUserRequestDto dto) {
         return ApiResponse.success("User updated", userService.update(id, dto));
     }
 
     @PatchMapping("/{id}/active")
     public ApiResponse<UserResponseDto> setActive(@PathVariable String id,
-                                                @Valid @RequestBody UpdateUserStatusDto dto) {
+    @Valid @RequestBody UpdateUserStatusDto dto) {
         return ApiResponse.success("User status updated", userService.active(id, dto));
     }
 }

@@ -10,4 +10,3 @@ public class ApprovalWorkflowApplication {
         SpringApplication.run(ApprovalWorkflowApplication.class, args);
     }
 }
-

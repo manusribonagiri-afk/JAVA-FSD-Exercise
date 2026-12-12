@@ -1,8 +1,5 @@
 package com.example.approval.mapper;
 
-import java.util.List;
-import java.util.Objects;
-
 import com.example.approval.dto.request.DecisionResponseDto;
 import com.example.approval.dto.request.HistoryEntryResponseDto;
 import com.example.approval.dto.request.RequestActorDto;
@@ -11,14 +8,16 @@ import com.example.approval.dto.request.SlaResponseDto;
 import com.example.approval.dto.user.UserResponseDto;
 import com.example.approval.model.ApprovalRequest;
 import com.example.approval.model.User;
+import java.util.List;
+import java.util.Objects;
 
 /** Converts MongoDB documents (model) into safe API responses (dto). */
 public final class DtoMapper {
 
-    private DtoMapper() {
-    }
+private DtoMapper() {
+}
 
-    public static UserResponseDto user(User u) {
+public static UserResponseDto user(User u) {
         return new UserResponseDto(
                 u.getId(),
                 u.getName(),
@@ -26,9 +25,9 @@ public final class DtoMapper {
                 u.getRole(),
                 Boolean.TRUE.equals(u.getActive()),
                 Objects.requireNonNullElse(u.getActiveRequestCount(), 0));
-    }
+}
 
-    public static RequestResponseDto request(ApprovalRequest r) {
+public static RequestResponseDto request(ApprovalRequest r) {
         List<HistoryEntryResponseDto> history = r.getHistory() == null
                 ? List.of()
                 : r.getHistory().stream()
@@ -76,13 +75,13 @@ public final class DtoMapper {
                 r.getCreatedAt(),
                 r.getUpdatedAt(),
                 r.getVersion());
-    }
+}
 
-    private static RequestActorDto actor(ApprovalRequest.UserSnapshot s) {
+private static RequestActorDto actor(ApprovalRequest.UserSnapshot s) {
         return s == null ? null : new RequestActorDto(s.getUserId(), s.getName(), null);
-    }
+}
 
-    private static RequestActorDto actor(ApprovalRequest.DecisionActor a) {
+private static RequestActorDto actor(ApprovalRequest.DecisionActor a) {
         return a == null ? null : new RequestActorDto(a.getUserId(), a.getName(), a.getRole());
-    }
+}
 }
