@@ -1,4 +1,4 @@
-package com.example.approval.service;
+package com.example.approvaljwt.service;
 
 import java.time.Instant;
 import java.util.Comparator;
@@ -6,16 +6,15 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.example.approval.dto.common.PageResponseDto;
-import com.example.approval.dto.user.CreateUserRequestDto;
-import com.example.approval.dto.user.UpdateUserRequestDto;
-import com.example.approval.dto.user.UpdateUserStatusDto;
-import com.example.approval.dto.user.UserResponseDto;
-import com.example.approval.exception.BadRequestException;
-import com.example.approval.exception.ResourceNotFoundException;
-import com.example.approval.mapper.DtoMapper;
-import com.example.approval.model.User;
-import com.example.approval.repository.UserRepository;
+import com.example.approvaljwt.dto.common.PageResponseDto;
+import com.example.approvaljwt.dto.user.UpdateUserRequestDto;
+import com.example.approvaljwt.dto.user.UpdateUserStatusDto;
+import com.example.approvaljwt.dto.user.UserResponseDto;
+import com.example.approvaljwt.exception.BadRequestException;
+import com.example.approvaljwt.exception.ResourceNotFoundException;
+import com.example.approvaljwt.mapper.DtoMapper;
+import com.example.approvaljwt.model.User;
+import com.example.approvaljwt.repository.UserRepository;
 
 @Service
 public class UserService {
@@ -24,23 +23,6 @@ public class UserService {
 
     public UserService(UserRepository users) {
         this.users = users;
-    }
-
-    /** Creates an active user. Email must be unique (checked here and by the unique index). */
-    public UserResponseDto create(CreateUserRequestDto dto) {
-        if (users.existsByEmailIgnoreCase(dto.email())) {
-            throw new BadRequestException("Email is already registered");
-        }
-        Instant now = Instant.now();
-        User user = new User();
-        user.setName(dto.name().trim());
-        user.setEmail(dto.email().trim().toLowerCase());
-        user.setRole(dto.role());
-        user.setActive(true);
-        user.setActiveRequestCount(0);
-        user.setCreatedAt(now);
-        user.setUpdatedAt(now);
-        return DtoMapper.user(users.save(user));
     }
 
     public User get(String id) {

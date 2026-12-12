@@ -1,5 +1,14 @@
 package com.example.approvaljwt.dto.common;
 
-public class ApiErrorResponse {
-    
+import java.time.Instant;
+import java.util.Map;
+
+/** Standard error envelope: { success:false, message, status, path, timestamp, errors }. */
+public record ApiErrorResponse(
+        boolean success,
+        String message,
+        int status,
+        String path,
+        Instant timestamp,
+        Map<String, String> errors) {
 }

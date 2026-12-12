@@ -1,5 +1,10 @@
 package com.example.approvaljwt.dto.auth;
 
-public class LoginRequestDto {
-    
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+/** Body of POST /api/auth/login. */
+public record LoginRequestDto(
+        @NotBlank @Email String email,
+        @NotBlank String password) {
 }

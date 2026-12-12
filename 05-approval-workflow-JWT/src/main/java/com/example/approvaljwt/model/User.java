@@ -1,6 +1,5 @@
 package com.example.approvaljwt.model;
 
-
 import com.example.approvaljwt.model.enums.Role;
 import java.time.Instant;
 import lombok.Data;
@@ -20,8 +19,8 @@ public class User {
 
     private String name;
 
-    @Indexed(unique = true)
-    private String email;
+@Indexed(unique = true)
+private String email;
 
     private String passwordHash;
     private Role role;

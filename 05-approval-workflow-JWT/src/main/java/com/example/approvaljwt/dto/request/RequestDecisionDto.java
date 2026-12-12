@@ -1,5 +1,7 @@
 package com.example.approvaljwt.dto.request;
 
-public class RequestDecisionDto {
-    
+import jakarta.validation.constraints.Size;
+
+/** Optional body of POST /api/requests/{id}/approve and /reject. */
+public record RequestDecisionDto(@Size(max = 1000) String reason) {
 }

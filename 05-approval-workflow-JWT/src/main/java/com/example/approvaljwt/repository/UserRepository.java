@@ -1,10 +1,10 @@
-package com.example.approval.repository;
+package com.example.approvaljwt.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import com.example.approval.model.User;
+import com.example.approvaljwt.model.User;
 
 public interface UserRepository extends MongoRepository<User, String> {
 

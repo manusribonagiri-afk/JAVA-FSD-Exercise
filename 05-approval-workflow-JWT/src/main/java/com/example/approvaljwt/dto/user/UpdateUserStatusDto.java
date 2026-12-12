@@ -1,5 +1,7 @@
 package com.example.approvaljwt.dto.user;
 
-public class UpdateUserStatusDto {
-    
+import jakarta.validation.constraints.NotNull;
+
+/** Body of PATCH /api/users/{id}/active. */
+public record UpdateUserStatusDto(@NotNull Boolean active) {
 }
