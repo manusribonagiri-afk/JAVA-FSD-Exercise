@@ -1,20 +1,8 @@
 package com.example.approval.controller;
 
-import com.example.approval.dto.auth.LoginRequestDto;
-import com.example.approval.dto.auth.LoginResponseDto;
-import com.example.approval.dto.auth.RegisterRequestDto;
-import com.example.approval.dto.common.ApiResponse;
-import com.example.approval.dto.user.UserResponseDto;
-import com.example.approval.mapper.DtoMapper;
-import com.example.approval.model.User;
-import com.example.approval.security.JwtAuthenticationFilter;
-import com.example.approval.security.JwtService;
-import com.example.approval.security.UserPrincipal;
-import com.example.approval.service.AuthService;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import jakarta.validation.Valid;
 import java.time.Duration;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -27,6 +15,21 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.approval.dto.auth.LoginRequestDto;
+import com.example.approval.dto.auth.LoginResponseDto;
+import com.example.approval.dto.auth.RegisterRequestDto;
+import com.example.approval.dto.common.ApiResponse;
+import com.example.approval.dto.user.UserResponseDto;
+import com.example.approval.mapper.DtoMapper;
+import com.example.approval.model.User;
+import com.example.approval.security.JwtAuthenticationFilter;
+import com.example.approval.security.JwtService;
+import com.example.approval.security.UserPrincipal;
+import com.example.approval.service.AuthService;
+
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -36,7 +39,7 @@ public class AuthController {
     private final boolean secureCookie;
 
     public AuthController(AuthService authService, JwtService jwtService,
-                          @Value("${app.cookie.secure:false}") boolean secureCookie) {
+    @Value("${app.cookie.secure:false}") boolean secureCookie) {
         this.authService = authService;
         this.jwtService = jwtService;
         this.secureCookie = secureCookie;

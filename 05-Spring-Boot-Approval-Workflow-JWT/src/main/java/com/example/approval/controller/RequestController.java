@@ -1,19 +1,5 @@
 package com.example.approval.controller;
 
-import com.example.approval.dto.common.ApiResponse;
-import com.example.approval.dto.common.PageResponseDto;
-import com.example.approval.dto.request.CreateRequestDto;
-import com.example.approval.dto.request.RequestDecisionDto;
-import com.example.approval.dto.request.RequestResponseDto;
-import com.example.approval.dto.request.RequestSearchDto;
-import com.example.approval.dto.request.UpdateRequestDto;
-import com.example.approval.model.enums.RequestCategory;
-import com.example.approval.model.enums.RequestPriority;
-import com.example.approval.model.enums.RequestStatus;
-import com.example.approval.security.UserPrincipal;
-import com.example.approval.service.RequestService;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -28,6 +14,22 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.approval.dto.common.ApiResponse;
+import com.example.approval.dto.common.PageResponseDto;
+import com.example.approval.dto.request.CreateRequestDto;
+import com.example.approval.dto.request.RequestDecisionDto;
+import com.example.approval.dto.request.RequestResponseDto;
+import com.example.approval.dto.request.RequestSearchDto;
+import com.example.approval.dto.request.UpdateRequestDto;
+import com.example.approval.model.enums.RequestCategory;
+import com.example.approval.model.enums.RequestPriority;
+import com.example.approval.model.enums.RequestStatus;
+import com.example.approval.security.UserPrincipal;
+import com.example.approval.service.RequestService;
+
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/requests")
 @SecurityRequirement(name = "csrfToken")
@@ -41,7 +43,7 @@ public class RequestController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<RequestResponseDto>> create(@Valid @RequestBody CreateRequestDto dto,
-                                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Request created", requestService.create(dto, principal)));
     }
@@ -63,49 +65,49 @@ public class RequestController {
 
     @GetMapping("/by-user/{userId}")
     public ApiResponse<PageResponseDto<RequestResponseDto>> byUser(@PathVariable String userId,
-                                                                  @RequestParam(defaultValue = "0") Integer page,
-                                                                  @RequestParam(defaultValue = "20") Integer size,
-                                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @RequestParam(defaultValue = "0") Integer page,
+    @RequestParam(defaultValue = "20") Integer size,
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("User requests fetched", requestService.byUser(userId, principal, page, size));
     }
 
     @GetMapping("/{id}")
     public ApiResponse<RequestResponseDto> get(@PathVariable String id,
-                                               @AuthenticationPrincipal UserPrincipal principal) {
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request fetched", requestService.getDto(id, principal));
     }
 
     @PutMapping("/{id}")
     public ApiResponse<RequestResponseDto> update(@PathVariable String id,
-                                                  @Valid @RequestBody UpdateRequestDto dto,
-                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @Valid @RequestBody UpdateRequestDto dto,
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request updated", requestService.update(id, dto, principal));
     }
 
     @PostMapping("/{id}/submit")
     public ApiResponse<RequestResponseDto> submit(@PathVariable String id,
-                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request submitted", requestService.submit(id, principal));
     }
 
     @PatchMapping("/{id}/assign/{reviewerId}")
     public ApiResponse<RequestResponseDto> assign(@PathVariable String id,
-                                                  @PathVariable String reviewerId,
-                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @PathVariable String reviewerId,
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Reviewer assigned", requestService.assign(id, reviewerId, principal));
     }
 
     @PostMapping("/{id}/approve")
     public ApiResponse<RequestResponseDto> approve(@PathVariable String id,
-                                                   @Valid @RequestBody(required = false) RequestDecisionDto dto,
-                                                   @AuthenticationPrincipal UserPrincipal principal) {
+    @Valid @RequestBody(required = false) RequestDecisionDto dto,
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request approved", requestService.decide(id, dto, principal, true));
     }
 
     @PostMapping("/{id}/reject")
     public ApiResponse<RequestResponseDto> reject(@PathVariable String id,
-                                                  @Valid @RequestBody(required = false) RequestDecisionDto dto,
-                                                  @AuthenticationPrincipal UserPrincipal principal) {
+    @Valid @RequestBody(required = false) RequestDecisionDto dto,
+    @AuthenticationPrincipal UserPrincipal principal) {
         return ApiResponse.success("Request rejected", requestService.decide(id, dto, principal, false));
     }
 

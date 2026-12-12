@@ -1,13 +1,16 @@
 package com.example.approval.security;
 
+import java.util.Base64;
+import java.util.Date;
+
+import javax.crypto.SecretKey;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
-import java.util.Base64;
-import java.util.Date;
-import javax.crypto.SecretKey;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
 
 /** Creates and validates signed JWTs (HMAC-SHA). The token subject is the user id. */
 @Service
@@ -17,7 +20,7 @@ public class JwtService {
     private final long expirationMs;
 
     public JwtService(@Value("${app.jwt.secret}") String secret,
-                      @Value("${app.jwt.expiration-ms}") long expirationMs) {
+    @Value("${app.jwt.expiration-ms}") long expirationMs) {
         byte[] raw = Base64.getDecoder().decode(secret);
         if (raw.length < 32) {
             throw new IllegalArgumentException("JWT secret must decode to at least 32 bytes");
