@@ -47,7 +47,7 @@ public class RequestController {
 
     @PostMapping
     public ResponseEntity<ApiResponse<RequestResponseDto>> create(@Valid @RequestBody CreateRequestDto dto,
-                                                                  @RequestHeader(USER_HEADER) String actingUserId) {
+    @RequestHeader(USER_HEADER) String actingUserId) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Request created", requestService.create(dto, actingUserId)));
     }
